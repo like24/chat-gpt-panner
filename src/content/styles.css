@@ -1,0 +1,192 @@
+.chatgpt-panner-root {
+    position: fixed;
+    top: 20vh;
+    /* Moved down as requested */
+    right: 24px;
+    width: 260px;
+    max-height: 60vh;
+    /* More transparent backgrounds for glass effect */
+    background-color: var(--panner-bg, rgba(255, 255, 255, 0.75));
+    color: var(--panner-text, #333333);
+    border: 1px solid var(--panner-border, rgba(0, 0, 0, 0.1));
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    font-family: Söhne, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    /* ChatGPT fonts */
+    transition: opacity 0.2s, transform 0.2s;
+    font-size: 14px;
+    backdrop-filter: blur(20px) saturate(180%);
+    /* Stronger glass effect */
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.chatgpt-panner-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    /* Slide down when hiding */
+}
+
+.chatgpt-panner-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--panner-border, rgba(0, 0, 0, 0.05));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    font-size: 14px;
+    user-select: none;
+    color: var(--panner-subtext, #666);
+}
+
+.chatgpt-panner-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    padding: 6px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--panner-scrollbar, rgba(0, 0, 0, 0.2)) transparent;
+}
+
+.chatgpt-panner-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chatgpt-panner-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chatgpt-panner-content::-webkit-scrollbar-thumb {
+    background-color: var(--panner-scrollbar, rgba(0, 0, 0, 0.2));
+    border-radius: 2px;
+}
+
+.chatgpt-panner-item {
+    margin: 0 6px;
+    padding: 0 10px;
+    height: 36px;
+    /* Compact height */
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.1s, color 0.1s;
+    font-size: 13px;
+    color: var(--panner-text, #333);
+}
+
+.chatgpt-panner-item:first-child {
+    padding-top: 4px;
+}
+
+.chatgpt-panner-item:last-child {
+    padding-bottom: 4px;
+}
+
+.chatgpt-panner-item:hover {
+    background-color: var(--panner-hover, rgba(0, 0, 0, 0.05));
+}
+
+.chatgpt-panner-item-idx {
+    color: var(--panner-subtext, #999);
+    font-size: 11px;
+    margin-right: 8px;
+    min-width: 20px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+}
+
+.chatgpt-panner-item-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+/* Active State - ChatGPT style (subtle) */
+.chatgpt-panner-item-active {
+    background-color: var(--panner-active-bg, rgba(0, 0, 0, 0.08));
+    color: var(--panner-active-text, #000);
+    font-weight: 500;
+}
+
+.chatgpt-panner-item-active .chatgpt-panner-item-idx {
+    color: var(--panner-active-text, #000);
+    font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+    .chatgpt-panner-root {
+        --panner-bg: rgba(23, 23, 23, 0.75);
+        /* Darker glass */
+        --panner-text: #ececf1;
+        --panner-border: rgba(255, 255, 255, 0.1);
+        --panner-hover: rgba(255, 255, 255, 0.1);
+        --panner-subtext: #9b9b9b;
+        --panner-scrollbar: rgba(255, 255, 255, 0.2);
+        --panner-active-bg: rgba(255, 255, 255, 0.15);
+        --panner-active-text: #fff;
+    }
+}
+
+.dark .chatgpt-panner-root {
+    --panner-bg: rgba(23, 23, 23, 0.75);
+    --panner-text: #ececf1;
+    --panner-border: rgba(255, 255, 255, 0.1);
+    --panner-hover: rgba(255, 255, 255, 0.1);
+    --panner-subtext: #9b9b9b;
+    --panner-scrollbar: rgba(255, 255, 255, 0.2);
+    --panner-active-bg: rgba(255, 255, 255, 0.15);
+    --panner-active-text: #fff;
+}
+
+.chatgpt-panner-toggle {
+    position: fixed;
+    bottom: 80px;
+    /* Adjusted bottom slightly for smaller button */
+    right: 20px;
+    width: 36px;
+    /* Smaller size */
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--panner-bg, #ffffff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    cursor: move;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+    user-select: none;
+    border: 1px solid var(--panner-border, rgba(0, 0, 0, 0.1));
+}
+
+.chatgpt-panner-toggle:active {
+    transform: scale(0.95);
+}
+
+.chatgpt-panner-toggle img {
+    width: 20px;
+    /* Smaller icon */
+    height: 20px;
+    pointer-events: none;
+    object-fit: contain;
+}
+
+@media (prefers-color-scheme: dark) {
+    .chatgpt-panner-toggle {
+        background-color: #343541;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.dark .chatgpt-panner-toggle {
+    background-color: #343541;
+    border-color: rgba(255, 255, 255, 0.1);
+}
